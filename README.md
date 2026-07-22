@@ -2,7 +2,7 @@
 
 <div align="center">
   <a href="https://youtu.be/OW9lnz6_NVQ">
-    <img src="https://img.youtube.com/vi/OW9lnz6_NVQ/0.jpg" alt="Nanbeige 4.2 Dropped: Run The Tiny AI KING Locally Without GPU">
+    <img src="https://img.youtube.com/vi/OW9lnz6_NVQ/0.jpg" alt="Is Nanbeige 4.2 the Best Small AI Model? Tested">
   </a>
   <h3>📺 <a href="https://youtu.be/OW9lnz6_NVQ">Watch the full tutorial on YouTube</a></h3>
 </div>
