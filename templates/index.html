@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nanbeige 4.2 Local Agent Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0c10;
+            --bg-card: #121620;
+            --bg-card-hover: #1a202c;
+            --border-color: #262d3d;
+            --accent-purple: #8b5cf6;
+            --accent-purple-glow: rgba(139, 92, 246, 0.2);
+            --accent-cyan: #06b6d4;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --code-bg: #05070a;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            border-bottom: 1px solid var(--border-color);
+            background: rgba(18, 22, 32, 0.8);
+            backdrop-filter: blur(12px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-badge {
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        .title { font-size: 1.25rem; font-weight: 600; }
+        .subtitle { font-size: 0.85rem; color: var(--text-muted); }
+
+        .header-badges {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .badge {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 0.3rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        main {
+            flex: 1;
+            max-width: 1300px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 1.5rem;
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .card-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--accent-cyan);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        label { font-size: 0.8rem; color: var(--text-muted); font-weight: 500; }
+        
+        input, select, textarea {
+            background: var(--code-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 0.6rem 0.8rem;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.85rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--accent-purple);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--accent-purple), #6d28d9);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: opacity 0.2s, transform 0.1s;
+        }
+
+        .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+        .btn-secondary {
+            background: var(--bg-card-hover);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        .preset-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .preset-btn {
+            background: var(--code-bg);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .preset-btn:hover {
+            border-color: var(--accent-purple);
+            color: var(--text-main);
+        }
+
+        .output-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .thinking-box {
+            background: rgba(139, 92, 246, 0.05);
+            border: 1px solid var(--accent-purple-glow);
+            border-left: 4px solid var(--accent-purple);
+            border-radius: 8px;
+            padding: 1rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.82rem;
+            color: #c084fc;
+            max-height: 200px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+
+        .tool-box {
+            background: rgba(6, 182, 212, 0.05);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            border-left: 4px solid var(--accent-cyan);
+            border-radius: 8px;
+            padding: 1rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.82rem;
+            color: #67e8f9;
+        }
+
+        .response-box {
+            background: var(--code-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.25rem;
+            min-height: 220px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+        }
+
+        .metric-card {
+            background: var(--code-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.75rem;
+            text-align: center;
+        }
+
+        .metric-value { font-size: 1.2rem; font-weight: 700; color: var(--accent-cyan); }
+        .metric-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; margin-top: 0.2rem; }
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 1rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-group">
+            <div class="logo-badge">NANBEIGE 4.2</div>
+            <div>
+                <div class="title">Local Agent Studio</div>
+                <div class="subtitle">3B Looped Transformer Autonomous Engine</div>
+            </div>
+        </div>
+        <div class="header-badges">
+            <span class="badge">Model: {{ model_name }}</span>
+            <span class="badge">Params: 3B Non-Embedding</span>
+            <span class="badge">Mode: Thinking &amp; XML Tool Parser</span>
+        </div>
+    </header>
+
+    <main>
+        <!-- Sidebar Controls -->
+        <aside class="card">
+            <div class="card-title">Configuration</div>
+            
+            <div class="form-group">
+                <label>Model Backend</label>
+                <select id="modelSelect">
+                    <option value="Nanbeige/Nanbeige4.2-3B">Nanbeige4.2-3B (Hugging Face PyTorch)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Thinking Mode (Reasoning Trace)</label>
+                <select id="thinkingSelect">
+                    <option value="true">Enabled (enable_thinking=True)</option>
+                    <option value="false">Disabled (think=False)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Tool Call Format</label>
+                <select id="toolFormatSelect">
+                    <option value="xml">XML Format (Recommended)</option>
+                    <option value="json">JSON Format</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Temperature (0.1 - 1.0)</label>
+                <input type="range" id="tempRange" min="0.1" max="1.0" step="0.05" value="0.6" oninput="tempVal.innerText = this.value">
+                <span id="tempVal" style="font-size:0.75rem; text-align:right; color:var(--text-muted);">0.6</span>
+            </div>
+
+            <div class="card-title" style="margin-top:0.5rem;">Sample Workflows</div>
+            <div class="preset-btns">
+                <button class="preset-btn" onclick="setPrompt('Analyze Python code for memory leaks and issue SWE-Bench fix patch.')">🛠️ SWE-Bench Code Debugger</button>
+                <button class="preset-btn" onclick="setPrompt('Perform zero-hint rubric analysis on enterprise financial PDFs.')">📄 Office PDF Rubric QA</button>
+                <button class="preset-btn" onclick="setPrompt('Conduct multi-step search and synthesize AI Agent research paper.')">🔍 Deep Research Assistant</button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <section class="output-container">
+            <!-- Benchmark Cards -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value">63.6%</div>
+                    <div class="metric-label">SWE-Bench Verified</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">74.3</div>
+                    <div class="metric-label">GDPval Rubrics</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">87.4%</div>
+                    <div class="metric-label">GPQA-Diamond</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">72.5%</div>
+                    <div class="metric-label">LiveCodeBench</div>
+                </div>
+            </div>
+
+            <!-- Input Form -->
+            <div class="card">
+                <div class="card-title">Agent Workflow Prompt</div>
+                <textarea id="promptInput" rows="3" placeholder="Enter task instruction for Nanbeige 4.2-3B Agent Engine..."></textarea>
+                <div class="toolbar">
+                    <button class="btn" onclick="runAgentWorkflow()">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M10.804 8 5 4.633v6.734L10.804 8zm.792-.696a.802.802 0 0 1 0 1.392l-6.363 3.692C4.713 12.69 4 12.345 4 11.692V4.308c0-.653.713-.998 1.233-.696l6.363 3.692z"/></svg>
+                        Execute Agent Workflow
+                    </button>
+                    <a href="/download-report" class="btn btn-secondary" style="text-decoration:none;">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/><path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/></svg>
+                        Download Report MD
+                    </a>
+                </div>
+            </div>
+
+            <!-- Thinking Output -->
+            <div class="card">
+                <div class="card-title">Stream-of-Thought (&lt;think&gt; Reasoning Trace)</div>
+                <div class="thinking-box" id="thinkingOutput">Thinking mode active. Executing internal reasoning trace...</div>
+            </div>
+
+            <!-- Tool Call Output -->
+            <div class="card">
+                <div class="card-title">XML Tool Call Execution</div>
+                <div class="tool-box" id="toolOutput">&lt;tool_call&gt;
+&lt;name&gt;code_executor&lt;/name&gt;
+&lt;parameters&gt;{"language": "python", "task": "benchmark_analysis"}&lt;/parameters&gt;
+&lt;/tool_call&gt;</div>
+            </div>
+
+            <!-- Final Response Output -->
+            <div class="card">
+                <div class="card-title">Final Structured Output</div>
+                <div class="response-box" id="responseOutput">Ready for execution. Click 'Execute Agent Workflow' to generate results using Nanbeige 4.2-3B.</div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Nanbeige 4.2-3B Local Agent Studio • Built with Looped Transformer Scaffolding &amp; XML Tool Parsing
+    </footer>
+
+    <script>
+        function setPrompt(txt) {
+            document.getElementById('promptInput').value = txt;
+        }
+
+        async function runAgentWorkflow() {
+            const prompt = document.getElementById('promptInput').value.trim();
+            if (!prompt) return alert('Please enter a prompt instruction.');
+
+            const thinkingBox = document.getElementById('thinkingOutput');
+            const toolBox = document.getElementById('toolOutput');
+            const responseBox = document.getElementById('responseOutput');
+
+            thinkingBox.innerText = 'Analyzing task requirements and initializing Looped Transformer reasoning layers...';
+            toolBox.innerText = '<tool_call>\n  <name>nanbeige_scaffold</name>\n  <status>initializing</status>\n</tool_call>';
+            responseBox.innerText = 'Executing workflow...';
+
+            try {
+                const res = await fetch('/run', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        prompt: prompt,
+                        enable_thinking: document.getElementById('thinkingSelect').value === 'true',
+                        temperature: parseFloat(document.getElementById('tempRange').value),
+                        tool_format: document.getElementById('toolFormatSelect').value
+                    })
+                });
+                
+                const contentType = res.headers.get("content-type");
+                if (contentType && contentType.indexOf("application/json") !== -1) {
+                    const data = await res.json();
+                    if (!res.ok || data.error) {
+                        responseBox.innerText = 'Error running workflow: ' + (data.error || 'Server error (' + res.status + ')');
+                    } else {
+                        thinkingBox.innerText = data.thinking || 'No thinking trace generated.';
+                        toolBox.innerText = data.tool_calls || 'No tool calls executed.';
+                        responseBox.innerText = data.output || 'No output generated.';
+                    }
+                } else {
+                    const errorText = await res.text();
+                    responseBox.innerText = 'Server returned non-JSON response (' + res.status + '):\n' + errorText.substring(0, 300);
+                }
+            } catch (err) {
+                responseBox.innerText = 'Error running workflow: ' + err.message;
+            }
+        }
+    </script>
+</body>
+</html>
